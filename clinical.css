@@ -1,0 +1,262 @@
+/* ============================================================================
+   CLINICAL SIGNAL — 이미연 포트폴리오 풀사이트 리스킨 레이어
+   확정 시안 A(의료 모니터 계기판)를 원본 컴포넌트 위에 덧입힘.
+   style.css / apps.css 뒤에 로드 · 원본 JS(main.js·apps.js)는 그대로 재사용.
+   ============================================================================ */
+
+/* ---------------------------------------------------------------------------
+   1) 팔레트 & 토큰 (인라인 var() 참조 — 전자결재 팝업 헤더까지 자동 리컬러)
+   --------------------------------------------------------------------------- */
+:root{
+  /* ── 키컬러 = 시안 1 Medical Azure #2f80d6 (확정) ── */
+  --sig-rgb:47,128,214;
+  --signal:#2f80d6; --signal-deep:#1f6fc4;
+  --signal-soft:rgba(var(--sig-rgb),.10); --signal-ghost:rgba(var(--sig-rgb),.16);
+
+  --accent:var(--signal); --accent-deep:var(--signal-deep); --accent-2:#7aa8e0;
+  --blue:var(--signal); --blue-soft:#7aa8e0; --cyan:var(--signal);
+  --accent-soft:rgba(var(--sig-rgb),.10);
+  --alert:#e8a33d; --kakao:#e8a33d;
+
+  --bg:#f5f9fc; --bg-soft:#ffffff; --bg-soft-2:#e8eff8;
+  --ink:#12294d; --ink-2:#1c3a68; --text:#33425c; --muted:#7a8aa3;
+
+  --navy-950:#081426; --navy-900:#0c1d38; --navy-850:#12294d; --navy-800:#12294d; --navy-700:#1c3a68; --navy-600:#274b8f;
+  --silver-1:#cdd8ea; --silver-2:#9fadc6; --silver-3:#7a8aa3;
+
+  --line:rgba(18,41,77,.12); --line-strong:rgba(18,41,77,.22);
+  --glass:rgba(255,255,255,.6);
+
+  --serif:'Pretendard Variable', Pretendard, -apple-system, sans-serif;
+  --mono:'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --grad-blue:linear-gradient(135deg,var(--signal),var(--signal-deep));
+  --grad-navy:linear-gradient(135deg,#12294d,#1c3f72);   /* 모달 헤더 — 딥 네이비(3시안 공통) */
+
+  --radius-sm:8px; --radius:12px; --radius-lg:16px;
+  --shadow-sm:0 1px 2px rgba(18,41,77,.05);
+  --shadow-md:0 10px 28px -16px rgba(18,41,77,.22);
+  --shadow-lg:0 24px 60px -22px rgba(18,41,77,.3);
+}
+
+body{ background:var(--bg); color:var(--text); }
+::selection{ background:var(--signal-soft); color:var(--ink); }
+
+.section--soft{ background:#eef4fb; }
+.section--soft2{ background:#ffffff; }
+
+/* ---------------------------------------------------------------------------
+   2) 스크롤바 · 내비게이션
+   --------------------------------------------------------------------------- */
+.scrollbar{ background:var(--signal); height:2px; }
+.nav.scrolled{ background:rgba(244,248,248,.86); backdrop-filter:blur(14px) saturate(140%); -webkit-backdrop-filter:blur(14px) saturate(140%); border-bottom:1px solid var(--line); }
+.brand__mark{ background:var(--ink); color:#e8f1fc; border-radius:8px; font-family:var(--mono); font-weight:700; }
+.brand__name{ color:var(--ink); font-weight:700; }
+.brand__name small{ font-family:var(--mono); letter-spacing:.04em; color:var(--muted); }
+.nav__link{ color:var(--ink-2); font-weight:600; }
+.nav__link:hover{ color:var(--ink); }
+.nav__link.active{ color:var(--signal-deep); }
+.nav__link.active::after{ background:var(--signal); }
+.nav__cta{ background:var(--signal-deep); border-radius:9px; }
+.nav__cta:hover{ background:var(--ink); }
+
+/* ---------------------------------------------------------------------------
+   3) 버튼
+   --------------------------------------------------------------------------- */
+.btn{ border-radius:10px; font-weight:600; }
+.btn--primary{ background:var(--signal-deep); color:#fff; }
+.btn--primary:hover{ background:var(--ink); }
+.btn--light, .btn--ghost-dark{ background:#fff; color:var(--ink); border-color:var(--line-strong); }
+.btn--light:hover, .btn--ghost-dark:hover{ background:var(--signal-soft); color:var(--signal-deep); border-color:var(--signal); }
+
+/* ---------------------------------------------------------------------------
+   4) CLINICAL HERO (시안 A 이식)
+   --------------------------------------------------------------------------- */
+.chero{ min-height:auto; display:block; padding:150px 0 72px; background:var(--bg); position:relative; overflow:hidden; border-bottom:1px solid var(--line); }
+.chero__grid{ position:absolute; inset:0; z-index:0; pointer-events:none;
+  background-image:linear-gradient(rgba(var(--sig-rgb),.05) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--sig-rgb),.05) 1px, transparent 1px);
+  background-size:46px 46px;
+  -webkit-mask-image:radial-gradient(120% 80% at 20% 0%, #000 30%, transparent 78%);
+  mask-image:radial-gradient(120% 80% at 20% 0%, #000 30%, transparent 78%); }
+.chero__inner{ position:relative; z-index:1; max-width:940px; }
+.chero__eyebrow{ display:inline-flex; align-items:center; gap:11px; font-family:var(--mono); font-size:.74rem; letter-spacing:.22em; text-transform:uppercase; color:var(--signal-deep); margin-bottom:22px; }
+.chero__eyebrow::before{ content:""; width:26px; height:1px; background:var(--signal); }
+.chero__title{ font-family:var(--serif); font-weight:800; font-size:clamp(2.4rem,5.6vw,4.1rem); line-height:1.18; letter-spacing:-.022em; color:var(--ink); word-break:keep-all; }
+.chero__title .u{ background-image:linear-gradient(var(--signal),var(--signal)); background-size:100% 3px; background-position:0 100%; background-repeat:no-repeat; padding-bottom:3px; }
+.chero__sub{ margin-top:24px; font-size:clamp(1.06rem,1.8vw,1.32rem); color:var(--ink-2); max-width:660px; word-break:keep-all; }
+.chero__intro{ margin-top:18px; font-size:1.02rem; color:var(--text); max-width:640px; word-break:keep-all; }
+.chero__intro b{ color:var(--ink); font-weight:600; }
+.chero__cta{ display:flex; gap:14px; flex-wrap:wrap; margin-top:34px; }
+
+.chero__signal{ margin-top:46px; border-top:1px solid var(--line); padding-top:22px; }
+.ecg{ width:100%; height:62px; display:block; }
+.ecg-line{ fill:none; stroke:var(--signal); stroke-width:2; stroke-linecap:round; stroke-linejoin:round;
+  filter:drop-shadow(0 0 4px rgba(var(--sig-rgb),.4)); animation:ecgglow 2.8s ease-in-out infinite; }
+@keyframes ecgglow{ 0%,100%{ filter:drop-shadow(0 0 2px rgba(var(--sig-rgb),.28)); } 50%{ filter:drop-shadow(0 0 9px rgba(var(--sig-rgb),.62)); } }
+.readbar{ display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:16px;
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+.readbar .live{ color:var(--signal-deep); display:inline-flex; align-items:center; gap:7px; }
+.readbar .live::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--signal); box-shadow:0 0 0 3px rgba(var(--sig-rgb),.2); }
+.chero__chips{ display:flex; flex-wrap:wrap; gap:9px; margin-top:34px; }
+.chero__chips span{ font-family:var(--mono); font-size:.76rem; letter-spacing:.02em; color:var(--ink-2); border:1px solid var(--line-strong); border-radius:7px; padding:7px 13px; background:#fff; }
+
+@media (prefers-reduced-motion: reduce){ .ecg-line{ animation:none; stroke-dashoffset:0; } }
+
+/* ---------------------------------------------------------------------------
+   5) 섹션 헤더 · 타이포
+   --------------------------------------------------------------------------- */
+.eyebrow{ font-family:var(--mono); color:var(--signal-deep); font-weight:700; letter-spacing:.2em; }
+.eyebrow::before{ background:var(--signal); opacity:1; }
+.section__title{ font-family:var(--serif); font-weight:800; letter-spacing:-.02em; line-height:1.32; color:var(--ink); }
+.section__title .accent{ color:var(--signal-deep); background-image:linear-gradient(var(--signal-soft),var(--signal-soft)); background-size:100% 36%; background-position:0 92%; background-repeat:no-repeat; }
+.section__lead strong{ color:var(--ink); font-weight:600; }
+.badge-sim{ font-family:var(--mono); border:1px solid var(--line-strong); color:var(--muted); border-radius:999px; }
+.badge-sim::before{ background:var(--signal); }
+.feature__big{ font-family:var(--serif); font-weight:700; }
+.feature__big .grad{ color:var(--signal-deep); }
+.feature__text{ color:var(--text); }
+
+/* ---------------------------------------------------------------------------
+   6) 프로필 · 소개
+   --------------------------------------------------------------------------- */
+.profile__card{ background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow-md); }
+.profile__photo{ background:var(--grad-blue); }
+.profile__photo img{ filter:saturate(1.05) contrast(1.02) brightness(1.01); }
+.profile__name{ font-family:var(--serif); color:var(--ink); font-weight:700; }
+.profile__role{ color:var(--signal-deep); }
+.profile__meta b{ color:var(--ink); }
+.identity-grid{ background:var(--line); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow-md); }
+.identity-card{ background:#fff; }
+.identity-card:hover{ background:#f6f9fd; }
+.identity-card__icon{ border-radius:12px; }
+.identity-card h4{ font-family:var(--serif); color:var(--ink); }
+.expertise-tags span{ font-family:var(--mono); font-size:.78rem; letter-spacing:.02em; color:var(--ink-2); border:1px solid var(--line-strong); border-radius:7px; }
+.callout{ background:#fff; color:var(--ink-2); border:1px solid var(--line); border-left:3px solid var(--signal); border-radius:12px; box-shadow:var(--shadow-sm); font-family:var(--serif); }
+.callout::before{ color:var(--signal-ghost); }
+.callout b{ color:var(--signal-deep); }
+
+/* ---------------------------------------------------------------------------
+   7) 스탯 · 그리드 · 레이디얼 · 패널 · 바
+   --------------------------------------------------------------------------- */
+.grid.grid-2, .grid.grid-3, .grid.grid-4{ background:var(--line); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow-md); }
+.stat-card, .glass-card{ background:#fff; }
+.stat-card:hover, .glass-card:hover{ background:#f6f9fd; }
+.stat-card__value{ font-family:var(--serif); color:var(--ink); font-variant-numeric:tabular-nums; }
+.stat-card__value.is-text{ color:var(--signal-deep); }
+.glass-card h4{ font-family:var(--serif); }
+.trend-up{ color:var(--signal-deep); }
+
+.radial-card{ background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow-md); }
+.radial__bar{ stroke:var(--signal); }
+.radial__num{ font-family:var(--serif); color:var(--ink); }
+.radial-card h4{ color:var(--ink); }
+.panel{ background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow-md); }
+.panel__title{ font-family:var(--serif); color:var(--ink); }
+.bar__track{ background:#dce7f4; }
+.bar__fill{ background:var(--signal); }
+.bar__fill.alt{ background:var(--accent-2); }
+.bar__fill.green{ background:var(--signal-deep); }
+
+/* ---------------------------------------------------------------------------
+   8) 커리어 타임라인
+   --------------------------------------------------------------------------- */
+.timeline::before{ background:var(--line-strong); }
+.tnode::before{ background:#fff; border:1.5px solid var(--signal); }
+.tnode--milestone::before{ background:var(--signal); }
+.tnode--final::before{ background:var(--alert); border-color:var(--alert); }
+.tnode__year{ font-family:var(--mono); color:var(--signal-deep); letter-spacing:.1em; }
+.tnode__card{ background:#fff; border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow-sm); }
+.tnode__card h4{ font-family:var(--serif); color:var(--ink); }
+.tnode--final .tnode__card{ background:var(--signal-soft); border-color:rgba(var(--sig-rgb),.3); }
+
+/* ---------------------------------------------------------------------------
+   9) 시스템 모듈 (클릭 → 데모)
+   --------------------------------------------------------------------------- */
+.build-group-title{ font-family:var(--serif); color:var(--ink); }
+.build-group-title span{ background:var(--signal-deep); border-radius:8px; font-family:var(--mono); }
+.build-group-title em{ color:var(--muted); }
+.modules{ background:var(--line); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow-md); }
+.module{ background:#fff; }
+.module h4{ font-family:var(--serif); color:var(--ink); }
+.module__no{ font-family:var(--mono); color:var(--silver-2); }
+.module--app:hover{ background:#f4f8fd; }
+.module--app::before{ background:linear-gradient(160deg, rgba(var(--sig-rgb),.06), transparent 60%); }
+.module--app .module__status{ color:var(--signal-deep); font-weight:700; }
+.module--app .module__status::before{ background:var(--signal); box-shadow:0 0 0 3px rgba(var(--sig-rgb),.18); }
+
+.pillars{ background:var(--line); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow-md); }
+.pillar{ background:#fff !important; }
+.pillar h4{ font-family:var(--serif); color:var(--ink); }
+.reports{ background:var(--line); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow-md); }
+.report{ background:#fff; }
+.report__ic{ background:var(--grad-blue); border-radius:8px; }
+.report__body h4{ font-family:var(--serif); }
+.report__dl{ color:var(--signal-deep); }
+
+/* ---------------------------------------------------------------------------
+   10) 경영 대시보드
+   --------------------------------------------------------------------------- */
+.kakao-dash{ background:#eaf1fa; }
+.kakao-dash .badge-sim{ background:#fff; border-color:var(--line-strong); }
+.kakao-dash .stat-card{ background:#fff; border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow-md); }
+.kakao-dash .stat-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow-lg); }
+.kakao-dash .radial-card{ border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow-md); }
+.kakao-dash .radial-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow-lg); }
+.kakao-dash .radial__track{ stroke:#dce7f4; }
+.kakao-dash .panel{ border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow-md); }
+.kakao-dash .bar__track{ background:#dce7f4; }
+.tone-blue .stat-card__chip{ background:rgba(var(--sig-rgb),.16); }
+.tone-green .stat-card__chip{ background:rgba(13,143,131,.15); }
+.tone-yellow .stat-card__chip{ background:rgba(232,163,61,.22); }
+.tone-amber .stat-card__chip{ background:rgba(232,163,61,.16); }
+
+/* ---------------------------------------------------------------------------
+   11) 최종 CTA · 푸터 (딥 클리니컬 틸 피날레)
+   --------------------------------------------------------------------------- */
+.cta-final{ background:var(--ink); color:#cfe0f2; }
+.cta-final .eyebrow{ color:#7fb0e0; }
+.cta-final .section__title{ color:#e8f1fc; }
+.cta-final .section__lead{ color:#a6b6d0; }
+.cta-final .contact-cards{ background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.14); border-radius:14px; box-shadow:none; }
+.contact-card{ background:rgba(255,255,255,.03); }
+.contact-card:hover, a.contact-card:hover{ background:rgba(255,255,255,.07); }
+.contact-card span{ font-family:var(--mono); color:#93a4c2; }
+.contact-card b{ color:#e8f1fc; font-family:var(--mono); }
+.footer{ background:#0c1d38; color:#93a4c2; border-top:1px solid rgba(255,255,255,.08); }
+.footer__brand{ font-family:var(--serif); color:#e8f1fc; }
+.footer p{ color:#93a4c2; }
+.footer__note{ color:#6e7f9b; }
+
+/* ---------------------------------------------------------------------------
+   12) 앱 데모 · 전자결재 모달 (클리니컬 톤)
+   --------------------------------------------------------------------------- */
+.app-window{ border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow-lg); }
+.app-window__title{ font-family:var(--serif); }
+.app-window__body{ background:#fbfdff; }
+.app-stat{ background:#fff; border:1px solid var(--line); border-radius:12px; }
+.app-stat__value{ font-family:var(--serif); }
+.app-panel{ background:#fff; border:1px solid var(--line); border-radius:12px; }
+.app-panel__title{ font-weight:700; color:var(--ink); }
+.app-tablewrap{ border:1px solid var(--line); border-radius:10px; }
+.app-table th{ background:var(--bg-soft-2); color:var(--muted); border-bottom:1px solid var(--line); }
+.app-table td{ border-bottom:1px solid var(--line); }
+.app-tab{ border:1px solid var(--line-strong); border-radius:999px; color:var(--muted); }
+.app-tab.active{ background:var(--signal-deep); color:#fff; border-color:var(--signal-deep); }
+.app-badge{ border:1px solid var(--line-strong); border-radius:999px; font-family:var(--mono); }
+.app-badge::before{ background:var(--signal); box-shadow:0 0 0 3px rgba(var(--sig-rgb),.2); }
+.app-field input, .app-field select, .appr-cmt{ border:1px solid var(--line-strong); border-radius:9px; }
+.app-field input:focus, .app-field select:focus, .appr-cmt:focus{ border-color:var(--signal); box-shadow:0 0 0 3px rgba(var(--sig-rgb),.15); }
+.btn-sm--p{ background:var(--signal-deep); }
+.btn-sm--p:hover{ background:var(--ink); }
+.minibar i{ background:var(--grad-blue); }
+.detail-list .total{ border-top:2px solid var(--line-strong); }
+.detail-list .total b{ color:var(--signal-deep); }
+.toast{ background:var(--ink); border-radius:10px; }
+
+/* ---------------------------------------------------------------------------
+   13) 반응형
+   --------------------------------------------------------------------------- */
+@media (max-width:680px){
+  .chero{ padding-top:120px; }
+  .readbar{ font-size:.66rem; }
+}
